@@ -2255,6 +2255,10 @@
 									"allow_subproduct_substitution": {
 										"type": "boolean",
 										"description": "`true` when any in stock sub product should be used when the given product is a parent product and currently not in stock"
+									},
+									"location_id": {
+										"type": "integer",
+										"description": "A valid location id (if supplied, only stock at the given location is considered, if ommitted, stock of any location is considered)"
 									}
 								},
 								"example": {
@@ -2322,6 +2326,53 @@
 					},
 					"400": {
 						"description": "The operation was not successful (possible errors are: Not existing product, error on WebHook execution)",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Error400"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stock/products/{productId}/copy": {
+			"post": {
+				"summary": "Copies a product",
+				"tags": [
+					"Stock"
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "productId",
+						"required": true,
+						"description": "A valid product id of the product to copy",
+						"schema": {
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "The operation was successful",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"created_object_id": {
+											"type": "integer",
+											"description": "The id of the created product"
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "The operation was not successful (possible errors are: Invalid product id)",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -2552,7 +2603,7 @@
 									},
 									"allow_subproduct_substitution": {
 										"type": "boolean",
-										"description": "`rue` when any in stock sub product should be used when the given product is a parent product and currently not in stock"
+										"description": "`true` when any in stock sub product should be used when the given product is a parent product and currently not in stock"
 									}
 								},
 								"example": {
@@ -2775,7 +2826,11 @@
 									},
 									"allow_subproduct_substitution": {
 										"type": "boolean",
-										"description": "`rue` when any in stock sub product should be used when the given product is a parent product and currently not in stock"
+										"description": "`true` when any in stock sub product should be used when the given product is a parent product and currently not in stock"
+									},
+									"location_id": {
+										"type": "integer",
+										"description": "A valid location id (if supplied, only stock at the given location is considered, if ommitted, stock of any location is considered)"
 									}
 								},
 								"example": {
@@ -2993,6 +3048,61 @@
 					},
 					"400": {
 						"description": "The operation was not successful (possible errors are: Not existing shopping list)",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Error400"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/stock/shoppinglist/copy": {
+			"post": {
+				"summary": "Copies the given shopping list",
+				"tags": [
+					"Stock"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"list_id": {
+										"type": "integer",
+										"description": "The id of the shopping list to copy"
+									}
+								},
+								"example": {
+									"list_id": 2
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "The operation was successful",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"created_object_id": {
+											"type": "integer",
+											"description": "The id of the created shopping list"
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "The operation was not successful (possible errors are: Invalid shopping list id)",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4617,7 +4727,6 @@
 					"tare_weight": "0.0",
 					"not_check_stock_fulfillment_for_recipes": "0",
 					"shopping_location_id": null,
-					"userfields": null,
 					"should_not_be_frozen": "1",
 					"default_consume_location_id": "5",
 					"move_on_open": "1"
@@ -5187,29 +5296,6 @@
 					"last_charged": "2019-03-13 18:12:28",
 					"charge_cycles_count": 4,
 					"next_estimated_charge_time": "2999-12-31 23:59:59"
-				}
-			},
-			"Session": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "integer"
-					},
-					"session_key": {
-						"type": "string"
-					},
-					"expires": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"last_used": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"row_created_timestamp": {
-						"type": "string",
-						"format": "date-time"
-					}
 				}
 			},
 			"User": {
@@ -5956,13 +6042,15 @@
 					"battery_charge_cycles",
 					"product_barcodes_view",
 					"permission_hierarchy",
-					"uihelper_shopping_list"
+					"uihelper_shopping_list",
+					"sessions"
 				]
 			},
 			"ExposedEntityNoListing": {
 				"type": "string",
 				"enum": [
-					"api_keys"
+					"api_keys",
+					"sessions"
 				]
 			},
 			"ExposedEntityNoEdit": {
@@ -5980,7 +6068,8 @@
 					"battery_charge_cycles",
 					"product_barcodes_view",
 					"permission_hierarchy",
-					"uihelper_shopping_list"
+					"uihelper_shopping_list",
+					"sessions"
 				]
 			},
 			"ExposedEntityNoDelete": {

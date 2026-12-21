@@ -13,7 +13,7 @@
 				(xhr) =>
 				{
 					Grocy.FrontendHelpers.EndUiBusy("user-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		}
@@ -46,7 +46,7 @@ $('#save-user-button').on('click', function (e)
 		jsonData.picture_file_name = RandomString() + CleanFileName($("#user-picture")[0].files[0].name);
 	}
 
-	jsonData.password_base64 = btoa(jsonData.password);
+	jsonData.password_base64 = btoa(String.fromCharCode(...new TextEncoder().encode(jsonData.password)));
 	delete jsonData.password;
 	delete jsonData.password_confirm;
 	delete jsonData.change_password;
@@ -76,7 +76,7 @@ $('#save-user-button').on('click', function (e)
 				function (xhr)
 				{
 					Grocy.FrontendHelpers.EndUiBusy("user-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		}

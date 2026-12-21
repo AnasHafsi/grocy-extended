@@ -42,7 +42,7 @@
 				(xhr) =>
 				{
 					Grocy.FrontendHelpers.EndUiBusy("product-form");
-					Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+					Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 				}
 			);
 		}
@@ -107,7 +107,7 @@ $('.save-product-button').on('click', function (e)
 			(xhr) =>
 			{
 				Grocy.FrontendHelpers.EndUiBusy("product-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			});
 		return;
 	}
@@ -124,7 +124,7 @@ $('.save-product-button').on('click', function (e)
 			function (xhr)
 			{
 				Grocy.FrontendHelpers.EndUiBusy("product-form");
-				Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+				Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 			}
 		);
 	}
@@ -134,7 +134,7 @@ $('.save-product-button').on('click', function (e)
 		function (xhr)
 		{
 			Grocy.FrontendHelpers.EndUiBusy("product-form");
-			Grocy.FrontendHelpers.ShowGenericError('Error while saving, probably this item already exists', xhr.response);
+			Grocy.FrontendHelpers.ShowGenericError('A backend (API) error occured (this item likely already exists)', xhr.response);
 		}
 	);
 });
@@ -392,86 +392,7 @@ $(window).on("message", function (e)
 	}
 });
 
-if (Grocy.EditMode == "create" && GetUriParam("copy-of") != undefined)
-{
-	Grocy.Api.Get('objects/products/' + GetUriParam("copy-of"),
-		function (sourceProduct)
-		{
-			if (sourceProduct.parent_product_id != null)
-			{
-				Grocy.Components.ProductPicker.SetId(sourceProduct.parent_product_id);
-			}
-			if (sourceProduct.description)
-			{
-				$("#description").summernote("pasteHTML", sourceProduct.description);
-			}
-			$("#location_id").val(sourceProduct.location_id);
-			if (sourceProduct.shopping_location_id != null)
-			{
-				Grocy.Components.ShoppingLocationPicker.SetId(sourceProduct.shopping_location_id);
-			}
-			$("#min_stock_amount").val(sourceProduct.min_stock_amount);
-			if (BoolVal(sourceProduct.cumulate_min_stock_amount_of_sub_products))
-			{
-				$("#cumulate_min_stock_amount_of_sub_products").prop("checked", true);
-			}
-			$("#default_best_before_days").val(sourceProduct.default_best_before_days);
-			$("#default_best_before_days_after_open").val(sourceProduct.default_best_before_days_after_open);
-			if (sourceProduct.product_group_id != null)
-			{
-				$("#product_group_id").val(sourceProduct.product_group_id);
-			}
-			$("#qu_id_stock").val(sourceProduct.qu_id_stock);
-			$("#qu_id_purchase").val(sourceProduct.qu_id_purchase);
-			if (BoolVal(sourceProduct.enable_tare_weight_handling))
-			{
-				$("#enable_tare_weight_handling").prop("checked", true);
-			}
-			$("#tare_weight").val(sourceProduct.tare_weight);
-			if (BoolVal(sourceProduct.not_check_stock_fulfillment_for_recipes))
-			{
-				$("#not_check_stock_fulfillment_for_recipes").prop("checked", true);
-			}
-			if (sourceProduct.calories != null)
-			{
-				$("#calories").val(sourceProduct.calories);
-			}
-			$("#default_best_before_days_after_freezing").val(sourceProduct.default_best_before_days_after_freezing);
-			$("#default_best_before_days_after_thawing").val(sourceProduct.default_best_before_days_after_thawing);
-			$("#quick_consume_amount").val(sourceProduct.quick_consume_amount);
-			$("#quick_open_amount").val(sourceProduct.quick_open_amount);
-			$("#default_consume_location_id").val(sourceProduct.default_consume_location_id);
-			if (BoolVal(sourceProduct.no_own_stock))
-			{
-				$("#no_own_stock").prop("checked", true);
-			}
-			if (BoolVal(sourceProduct.hide_on_stock_overview))
-			{
-				$("#hide_on_stock_overview").prop("checked", true);
-			}
-			if (BoolVal(sourceProduct.auto_reprint_stock_label))
-			{
-				$("#auto_reprint_stock_label").prop("checked", true);
-			}
-			$("#default_stock_label_type").val(sourceProduct.default_stock_label_type);
-			if (BoolVal(sourceProduct.move_on_open))
-			{
-				$("#move_on_open").prop("checked", true);
-			}
-			if (BoolVal(sourceProduct.treat_opened_as_out_of_stock))
-			{
-				$("#treat_opened_as_out_of_stock").prop("checked", true);
-			}
-
-			Grocy.FrontendHelpers.ValidateForm('product-form');
-		},
-		function (xhr)
-		{
-			console.error(xhr);
-		}
-	);
-}
-else if (Grocy.EditMode === 'create')
+if (Grocy.EditMode === "create" || GetUriParam("flow") == "InplaceNewProductByExternalBarcodeLookupPlugin")
 {
 	if (Grocy.UserSettings.product_presets_location_id.toString() !== '-1')
 	{
@@ -501,6 +422,14 @@ else if (Grocy.EditMode === 'create')
 	if (Grocy.FeatureFlags.GROCY_FEATURE_FLAG_LABEL_PRINTER)
 	{
 		$("#default_stock_label_type").val(Grocy.UserSettings.product_presets_default_stock_label_type);
+	}
+
+	if (Grocy.FeatureFlags.GROCY_FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING)
+	{
+		if (Grocy.UserSettings.product_presets_default_due_type == 2)
+		{
+			$("#due-type-expiration").click();
+		}
 	}
 }
 
