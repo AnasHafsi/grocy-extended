@@ -29,7 +29,7 @@ RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --opti
 ########################################################################
 # 2) Frontend dependencies (Yarn)
 ########################################################################
-FROM node:20-alpine AS yarn_build
+FROM node:24-alpine AS yarn_build
 
 RUN apk add --no-cache git
 
