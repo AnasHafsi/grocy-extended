@@ -127,7 +127,7 @@ jobs:
 
       - name: Extract release notes
         run: |
-          # Prefer the "### vX.Y.Z" section; fall back to "### Unreleased" (auto-filled on PR merge)
+          # Use the "### vX.Y.Z" section of fork-changelog.md (written by hand before tagging)
           extract() {
             awk -v want="$1" '
               /^### / { if (found) exit; if ($0 == "### " want || index($0, "### " want " ") == 1) found = 1; next }
