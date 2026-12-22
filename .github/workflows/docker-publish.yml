@@ -127,7 +127,7 @@ jobs:
 
       - name: Extract release notes
         run: |
-          # Prefer the "### vX.Y.Z" section; fall back to "### Unreleased" (auto-filled on PR merge)
+          # Prefer the "### vX.Y.Z" section (made by the Prepare release workflow); fall back to "### Unreleased" if one exists
           extract() {
             awk -v want="$1" '
               /^### / { if (found) exit; if ($0 == "### " want || index($0, "### " want " ") == 1) found = 1; next }
