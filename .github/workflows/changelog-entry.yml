@@ -1,0 +1,71 @@
+name: Add merged PR to changelog
+
+# When a PR is merged into develop, append its title to the "### Unreleased"
+# section of fork-changelog.md. Rename that heading to "### vX.Y.Z (date)" when
+# cutting a release (the release job reads it).
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - develop
+
+# One changelog write at a time, never cancel a running one
+concurrency:
+  group: changelog-entry
+  cancel-in-progress: false
+
+jobs:
+  add-entry:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      !startsWith(github.event.pull_request.title, 'docs(changelog)')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      # Checks out develop (the base branch), never the PR's code
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+
+      - name: Append entry
+        env:
+          # Untrusted text: passed via env, never interpolated into the script
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python3 - <<'PY'
+          import os
+          title = " ".join(os.environ["PR_TITLE"].split())
+          num = os.environ["PR_NUMBER"]
+          path = "fork-changelog.md"
+          text = open(path).read()
+          if f"(#{num})" in text:
+              raise SystemExit(0)  # already listed
+          entry = f"- {title} (#{num})"
+          lines = text.split("\n")
+          if "### Unreleased" in lines:
+              i = lines.index("### Unreleased") + 1
+              while i < len(lines) and not lines[i].startswith("### "):
+                  i += 1
+              j = i
+              while j > 0 and lines[j - 1].strip() == "":
+                  j -= 1
+              lines[j:j] = [entry]
+          else:
+              lines[0:0] = ["### Unreleased", entry, ""]
+          open(path, "w").write("\n".join(lines))
+          PY
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs(changelog): add #${{ github.event.pull_request.number }}"
+          git pull --rebase origin develop
+          git push origin HEAD:develop
