@@ -4,8 +4,8 @@
 # John Coles <john@johncoles.com>, 2020
 # w ralb <g.frcy.trnsfx@barlowhome.org>, 2021
 # George Aston, 2024
-# Andi Chandler <andi@gowling.com>, 2026
 # Jonathan Adams <jonathan@connockadams.uk>, 2026
+# Andi Chandler <andi@gowling.com>, 2026
 # 
 msgid ""
 msgstr ""
@@ -13,7 +13,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-05-01T17:59:17+00:00\n"
 "PO-Revision-Date: 2019-05-01 17:42+0000\n"
-"Last-Translator: Jonathan Adams <jonathan@connockadams.uk>, 2026\n"
+"Last-Translator: Andi Chandler <andi@gowling.com>, 2026\n"
 "Language-Team: English (United Kingdom) (https://app.transifex.com/grocy/teams/93189/en_GB/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -614,8 +614,8 @@ msgstr "Consume all ingredients needed by this recipe"
 msgid "Click to show technical details"
 msgstr "Click to show technical details"
 
-msgid "Error while saving, probably this item already exists"
-msgstr "Error while saving, probably this item already exists"
+msgid "A backend (API) error occured (this item likely already exists)"
+msgstr ""
 
 msgid "Error details"
 msgstr "Error details"
@@ -693,11 +693,8 @@ msgstr "Product group"
 msgid "Are you sure you want to delete product group \"%s\"?"
 msgstr "Are you sure you want to delete product group \"%s\"?"
 
-msgid "Stay logged in permanently"
-msgstr "Stay logged in permanently"
-
-msgid "When not set, you will get logged out at latest after 30 days"
-msgstr "When not set, you will get logged out at latest after 30 days"
+msgid "Remember Me"
+msgstr "Remember Me"
 
 msgid "Status"
 msgstr "Status"
@@ -1657,9 +1654,6 @@ msgstr ""
 msgid "Is freezer"
 msgstr "Is freezer"
 
-msgid "This cannot be the same as the \"From\" location"
-msgstr "This cannot be the same as the \"From\" location"
-
 msgid "Thawed"
 msgstr "Thawed"
 
@@ -1717,9 +1711,6 @@ msgstr "Delete this item"
 msgid "Show an icon if the product is already on the shopping list"
 msgstr "Show an icon if the product is already on the shopping list"
 
-msgid "Calories"
-msgstr "Calories"
-
 msgid "means %1$s per %2$s"
 msgstr "means %1$s per %2$s"
 
@@ -1771,8 +1762,8 @@ msgstr ""
 msgid "Clear filter"
 msgstr "Clear filter"
 
-msgid "Permissions for user %s"
-msgstr "Permissions for user %s"
+msgid "Permissions"
+msgstr "Permissions"
 
 msgid "Are you sure you want to remove full permissions for yourself?"
 msgstr "Are you sure you want to remove full permissions for yourself?"
@@ -2379,9 +2370,6 @@ msgstr[1] "%s years"
 msgid "Display product"
 msgstr "Display product"
 
-msgid "Copy recipe"
-msgstr "Copy recipe"
-
 msgid "Copy of %s"
 msgstr "Copy of %s"
 
@@ -2820,3 +2808,27 @@ msgid "Pack"
 msgid_plural "Packs"
 msgstr[0] "Pack"
 msgstr[1] "Packs"
+
+msgid "Manage user sessions"
+msgstr "Manage user sessions"
+
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "Token type"
+msgstr "Token type"
+
+msgid "Token hash"
+msgstr "Token hash"
+
+msgid "Client"
+msgstr "Client"
+
+msgid "This session"
+msgstr "This session"
+
+msgid "Are you sure you want to delete the selected session?"
+msgstr "Are you sure you want to delete the selected session?"
+
+msgid "Last access"
+msgstr "Last access"

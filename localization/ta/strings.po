@@ -601,10 +601,8 @@ msgstr "சமையல் குறிப்பிலுள்ள அனைத�
 msgid "Click to show technical details"
 msgstr "நுட்ப விவரங்களைப் பார்க்க இங்கு சொடுக்கவும்"
 
-msgid "Error while saving, probably this item already exists"
+msgid "A backend (API) error occured (this item likely already exists)"
 msgstr ""
-"சேமிக்கும் போது பிழை ஏற்பட்டது, இந்த பொருள் ஏற்கனவே பதிவு "
-"செய்யப்பட்டிருக்கலாம்"
 
 msgid "Error details"
 msgstr "பிழையின் விவரங்கள்"
@@ -682,10 +680,7 @@ msgstr "பொருட்களின் குழு"
 msgid "Are you sure you want to delete product group \"%s\"?"
 msgstr ""
 
-msgid "Stay logged in permanently"
-msgstr "என்றும் புகுபதிகையில் இரு"
-
-msgid "When not set, you will get logged out at latest after 30 days"
+msgid "Remember Me"
 msgstr ""
 
 msgid "Status"
@@ -1591,9 +1586,6 @@ msgstr ""
 msgid "Is freezer"
 msgstr "உறைவிப்பான் ஆகும்"
 
-msgid "This cannot be the same as the \"From\" location"
-msgstr ""
-
 msgid "Thawed"
 msgstr "உருகியது"
 
@@ -1651,9 +1643,6 @@ msgstr "இதை நீக்கு"
 msgid "Show an icon if the product is already on the shopping list"
 msgstr ""
 
-msgid "Calories"
-msgstr "கலோரிகள்"
-
 msgid "means %1$s per %2$s"
 msgstr "அதாவது %2$s இற்கு %1$s"
 
@@ -1702,8 +1691,8 @@ msgstr ""
 msgid "Clear filter"
 msgstr "வடிகட்டியை அழி"
 
-msgid "Permissions for user %s"
-msgstr "பயனர் %s இன் அனுமதிகள்"
+msgid "Permissions"
+msgstr ""
 
 msgid "Are you sure you want to remove full permissions for yourself?"
 msgstr ""
@@ -2255,9 +2244,6 @@ msgstr[1] ""
 msgid "Display product"
 msgstr ""
 
-msgid "Copy recipe"
-msgstr ""
-
 msgid "Copy of %s"
 msgstr ""
 
@@ -2659,3 +2645,27 @@ msgid "Pack"
 msgid_plural "Packs"
 msgstr[0] "தொகுப்பு"
 msgstr[1] "தொகுப்புகள்"
+
+msgid "Manage user sessions"
+msgstr ""
+
+msgid "Sessions"
+msgstr ""
+
+msgid "Token type"
+msgstr ""
+
+msgid "Token hash"
+msgstr ""
+
+msgid "Client"
+msgstr ""
+
+msgid "This session"
+msgstr ""
+
+msgid "Are you sure you want to delete the selected session?"
+msgstr ""
+
+msgid "Last access"
+msgstr ""
