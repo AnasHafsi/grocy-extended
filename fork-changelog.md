@@ -1,4 +1,4 @@
-### 2026-12-22
+### v1.1.0 (2026-12-22)
 - Synced with upstream Grocy 4.8.1 (was based on 4.6.0) (#24)
   - Upstream 4.7.0 reorganised authentication middleware: review `AUTH_CLASS` in `config.php`, and all web sessions are invalidated (log in again)
 - Docker image now builds on Node 24, required by the updated barcode scanner library (#25)
