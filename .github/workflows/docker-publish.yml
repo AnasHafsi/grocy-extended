@@ -1,6 +1,10 @@
 name: Build and publish Docker image
 
 on:
+  pull_request:
+    branches:
+      - master
+      - develop
   push:
     branches:
       - master
@@ -13,8 +17,49 @@ env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
+# A new push to the same PR/branch cancels the older run still in progress
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-and-push:
+  # Runs on PRs and pushes: proves the image builds, never pushes.
+  # Fills the GHA layer cache so the publish job is mostly cache hits.
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write fork build info
+        run: |
+          cat > fork-build-info.json <<EOF
+          {
+            "sha": "${GITHUB_SHA::7}",
+            "ref": "${GITHUB_REF_NAME}",
+            "builtAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build (no push)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          tags: grocy-extended:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Only after a green build, and only for master/develop/version tags (never PRs).
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -44,6 +89,7 @@ jobs:
             type=sha,prefix=,format=short
             type=semver,pattern={{version}}
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
+
       - name: Write fork build info
         run: |
           cat > fork-build-info.json <<EOF
@@ -65,4 +111,3 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
