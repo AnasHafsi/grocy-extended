@@ -1,8 +1,12 @@
-### 2026-12-22
+### v1.1.0 (2026-12-22)
 - Synced with upstream Grocy 4.8.1 (was based on 4.6.0) (#24)
   - Upstream 4.7.0 reorganised authentication middleware: review `AUTH_CLASS` in `config.php`, and all web sessions are invalidated (log in again)
 - Docker image now builds on Node 24, required by the updated barcode scanner library (#25)
 - CI: image build now runs on every pull request; publishing to GHCR only happens after a green build, on master/develop/version tags (#26)
+- CI: pushing a version tag now creates a GitHub Release with these notes (#28)
+
+### v1.0.1 (2026-11-04)
+- Hardening: disabled PHP session upload progress (#20)
 
 ### v1.0.0 (2026-08-27)
 - First tagged release of the fork, based on upstream Grocy 4.6.0
